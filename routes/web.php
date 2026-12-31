@@ -61,7 +61,7 @@ Route::get('admin/generate-pdf', function () {
 
 Route::get('/send-database-backup', function () {
     $date = Carbon::now()->format('d_M_y_h_i_A');
-    $filename = "Backup_Apple_Store_$date.sql";
+    $filename = "Backup_Aftab_Mobiles_$date.sql";
     $tables = DB::select('SHOW TABLES');
     $tableNames = array_map('current', $tables);
     $sql = '';
@@ -79,7 +79,7 @@ Route::get('/send-database-backup', function () {
         }
         $sql .= "\n\n";
     }
-    Mail::to(['jameelhaider047@gmail.com', 'ahmadsajid1447@gmail.com'])
+    Mail::to(['jameelhaider047@gmail.com'])
         ->send(new DatabaseBackupMail($sql, $filename));
     return redirect()->back()->with('success', 'Database backup sent to email successfully.');
 })->name('send.database.backup');
@@ -110,7 +110,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/export-database', function () {
         $date = Carbon::now()->format('d_M_y_h_i_A');
-        $filename = "Backup_Apple_Store_$date.sql";
+        $filename = "Backup_Aftab_Mobiles_$date.sql";
         $tables = DB::select('SHOW TABLES');
         $tableNames = array_map('current', $tables);
         $sql = '';
