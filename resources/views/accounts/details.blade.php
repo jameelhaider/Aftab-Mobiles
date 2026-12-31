@@ -48,7 +48,7 @@
         <style>
             .nav-tabs .nav-link.active {
                 background-color: #f5f5f5 !important;
-                color: #000000 !important;
+                color: #06132D !important;
 
             }
 

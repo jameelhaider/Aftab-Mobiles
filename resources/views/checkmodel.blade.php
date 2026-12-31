@@ -61,7 +61,7 @@
                                         value="{{ request()->imei }}" class="form-control" placeholder="Enter your IMEI"
                                         style="background-color: #f1f4f6;border-radius:10px 0px 0px 10px;height:43px;">
                                     <div class="input-group-append">
-                                        <button class="btn btn-wide" style="background-color: #000000;color:white;font-size:18px;border-radius:0px 10px 10px 0px"
+                                        <button class="btn btn-wide" style="background-color: #06132D;color:white;font-size:18px;border-radius:0px 10px 10px 0px"
                                             type="submit"><i class="bx bx-search"></i></button>
                                     </div>
                                 </div>

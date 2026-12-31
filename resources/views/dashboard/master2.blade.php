@@ -92,7 +92,7 @@
 
         .loader {
             border: 4px solid rgba(255, 255, 255, 0.3);
-            border-top: 4px solid #2b2b2b;
+            border-top: 4px solid #0754D8;
             ;
             border-radius: 50%;
             width: 170px;

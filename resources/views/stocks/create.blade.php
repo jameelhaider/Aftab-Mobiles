@@ -59,7 +59,7 @@
     // TIP: move this map into a helper (e.g. iphone_colors()) next to iphone_models().
     $iphoneColors = [
         // Black
-        'Black' => '#000000', 'Space Black' => '#292929', 'Jet Black' => '#050505', 'Graphite' => '#414141',
+        'Black' => '#06132D', 'Space Black' => '#292929', 'Jet Black' => '#050505', 'Graphite' => '#414141',
         'Space Gray' => '#535353', 'Midnight' => '#191E2A', 'Midnight Black' => '#101010',
         'Onyx Black' => '#353839', 'Matte Black' => '#222222',
         // White / Silver

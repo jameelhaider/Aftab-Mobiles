@@ -14,9 +14,13 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
+
+use Illuminate\Http\Request;
+
 
 
 
@@ -145,107 +149,203 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/update-password', [HomeController::class, 'updatepassword'])->name("update.password");
 
 
-        Route::get('/', function () {
-            if (Gate::allows('is_admin')) {
-                $iphonedata = DB::table('stocks')
-                    ->select(
-                        'model_name',
-                        DB::raw('COUNT(*) as total_iphone'),
-                        DB::raw("SUM(CASE WHEN pta_status = 'Official Approved' THEN 1 ELSE 0 END) as total_approved"),
-                        DB::raw("SUM(CASE WHEN pta_status = 'Not Approved' THEN 1 ELSE 0 END) as total_not_approved"),
-                        DB::raw("SUM(CASE WHEN pta_status = 'Not Approved (4 months remaining)' THEN 1 ELSE 0 END) as total_four_rem"),
-                        DB::raw("SUM(CASE WHEN pta_status = 'Not Approved (2 months remaining)' THEN 1 ELSE 0 END) as total_two_rem")
-                    )
-                    ->where('status', 'Available')
-                    ->where('type', 'apple')
-                    ->groupBy('model_name')
-                    ->get();
+        // Route::get('/', function () {
+        //     if (Gate::allows('is_admin')) {
+        //         $iphonedata = DB::table('stocks')
+        //             ->select(
+        //                 'model_name',
+        //                 DB::raw('COUNT(*) as total_iphone'),
+        //                 DB::raw("SUM(CASE WHEN pta_status = 'Official Approved' THEN 1 ELSE 0 END) as total_approved"),
+        //                 DB::raw("SUM(CASE WHEN pta_status = 'Not Approved' THEN 1 ELSE 0 END) as total_not_approved"),
+        //                 DB::raw("SUM(CASE WHEN pta_status = 'Not Approved (4 months remaining)' THEN 1 ELSE 0 END) as total_four_rem"),
+        //                 DB::raw("SUM(CASE WHEN pta_status = 'Not Approved (2 months remaining)' THEN 1 ELSE 0 END) as total_two_rem")
+        //             )
+        //             ->where('status', 'Available')
+        //             ->where('type', 'apple')
+        //             ->groupBy('model_name')
+        //             ->get();
 
 
 
-                // Revenues
-                $today = Carbon::today();
-                $startOfWeek = Carbon::now()->startOfWeek();
-                $startOfMonth = Carbon::now()->startOfMonth();
-                $endOfMonth = Carbon::now()->endOfMonth();
-                $endOfWeek = Carbon::now()->endOfWeek();
-                $startOfYear = Carbon::now()->startOfYear();
-                $endOfYear = Carbon::now()->endOfYear();
-                // $startOfPreviousMonth = Carbon::now()->subMonth()->startOfMonth();
-                // $endOfPreviousMonth = Carbon::now()->subMonth()->endOfMonth();
+        //         // Revenues
+        //         $today = Carbon::today();
+        //         $startOfWeek = Carbon::now()->startOfWeek();
+        //         $startOfMonth = Carbon::now()->startOfMonth();
+        //         $endOfMonth = Carbon::now()->endOfMonth();
+        //         $endOfWeek = Carbon::now()->endOfWeek();
+        //         $startOfYear = Carbon::now()->startOfYear();
+        //         $endOfYear = Carbon::now()->endOfYear();
+        //         // $startOfPreviousMonth = Carbon::now()->subMonth()->startOfMonth();
+        //         // $endOfPreviousMonth = Carbon::now()->subMonth()->endOfMonth();
 
-                 $previousMonth = Carbon::now()->subMonthNoOverflow();
-                $startOfPreviousMonth = $previousMonth->copy()->startOfMonth();
-                $endOfPreviousMonth = $previousMonth->copy()->endOfMonth();
+        //          $previousMonth = Carbon::now()->subMonthNoOverflow();
+        //         $startOfPreviousMonth = $previousMonth->copy()->startOfMonth();
+        //         $endOfPreviousMonth = $previousMonth->copy()->endOfMonth();
 
-                $todayRevenue = DB::table('invoices')
-                    ->whereDate('sold_date', $today)
-                    ->sum('profit');
-                $thisWeekRevenue = DB::table('invoices')
-                    ->whereBetween('sold_date', [$startOfWeek, $endOfWeek])
-                    ->sum('profit');
-                $thisMonthRevenue = DB::table('invoices')
-                    ->whereBetween('sold_date', [$startOfMonth, $endOfMonth])
-                    ->sum('profit');
-                $thisYearRevenue = DB::table('invoices')
-                    ->whereBetween('sold_date', [$startOfYear, $endOfYear])
-                    ->sum('profit');
-                $overallRevenue = DB::table('invoices')
-                    ->sum('profit');
-                $previousMonthRevenue = DB::table('invoices')
-                    ->whereBetween('sold_date', [$startOfPreviousMonth, $endOfPreviousMonth])
-                    ->sum('profit');
-                $totalExpensesthismonth = DB::table('expenses')
-                    ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
-                    ->sum('ammount');
-                $totalProfitthismonthAfterExpenses = $thisMonthRevenue - $totalExpensesthismonth;
+        //         $todayRevenue = DB::table('invoices')
+        //             ->whereDate('sold_date', $today)
+        //             ->sum('profit');
+        //         $thisWeekRevenue = DB::table('invoices')
+        //             ->whereBetween('sold_date', [$startOfWeek, $endOfWeek])
+        //             ->sum('profit');
+        //         $thisMonthRevenue = DB::table('invoices')
+        //             ->whereBetween('sold_date', [$startOfMonth, $endOfMonth])
+        //             ->sum('profit');
+        //         $thisYearRevenue = DB::table('invoices')
+        //             ->whereBetween('sold_date', [$startOfYear, $endOfYear])
+        //             ->sum('profit');
+        //         $overallRevenue = DB::table('invoices')
+        //             ->sum('profit');
+        //         $previousMonthRevenue = DB::table('invoices')
+        //             ->whereBetween('sold_date', [$startOfPreviousMonth, $endOfPreviousMonth])
+        //             ->sum('profit');
+        //         $totalExpensesthismonth = DB::table('expenses')
+        //             ->whereBetween('created_at', [$startOfMonth, $endOfMonth])
+        //             ->sum('ammount');
+        //         $totalProfitthismonthAfterExpenses = $thisMonthRevenue - $totalExpensesthismonth;
 
-                $totalrass = DB::table('stocks')
-                    ->where('status', 'Available')
-                    ->sum('purchase');
-                $totaltodaysales = DB::table('invoices')
-                    ->whereDate('sold_date', $today)
-                    ->sum('total_bill');
-                $totalthisweeksales = DB::table('invoices')
-                    ->whereBetween('sold_date', [$startOfWeek, $endOfWeek])
-                    ->sum('total_bill');
-                $totalthismonthsales = DB::table('invoices')
-                    ->whereBetween('sold_date', [$startOfMonth, $endOfMonth])
-                    ->sum('total_bill');
-                $totalprevmonthsales = DB::table('invoices')
-                    ->whereBetween('sold_date', [$startOfPreviousMonth, $endOfPreviousMonth])
-                    ->sum('total_bill');
-                $totalthisyearsales = DB::table('invoices')
-                    ->whereBetween('sold_date', [$startOfYear, $endOfYear])
-                    ->sum('total_bill');
-                $totaloverallsales = DB::table('invoices')
-                    ->sum('total_bill');
-                $totalrem = DB::table('accounts')
-                    ->where('prev_balance', '>', 0)
-                    ->sum('prev_balance');
-                return view('admin', compact(
-                    'todayRevenue',
-                    'thisWeekRevenue',
-                    'thisYearRevenue',
-                    'overallRevenue',
-                    'iphonedata',
-                    'thisMonthRevenue',
-                    'totalExpensesthismonth',
-                    'previousMonthRevenue',
-                    'totalrass',
-                    'totalProfitthismonthAfterExpenses',
-                    'totaltodaysales',
-                    'totalthisweeksales',
-                    'totalthismonthsales',
-                    'totalprevmonthsales',
-                    'totalthisyearsales',
-                    'totaloverallsales',
-                    'totalrem'
-                ));
-            } else {
-                return abort(401);
-            }
-        });
+        //         $totalrass = DB::table('stocks')
+        //             ->where('status', 'Available')
+        //             ->sum('purchase');
+        //         $totaltodaysales = DB::table('invoices')
+        //             ->whereDate('sold_date', $today)
+        //             ->sum('total_bill');
+        //         $totalthisweeksales = DB::table('invoices')
+        //             ->whereBetween('sold_date', [$startOfWeek, $endOfWeek])
+        //             ->sum('total_bill');
+        //         $totalthismonthsales = DB::table('invoices')
+        //             ->whereBetween('sold_date', [$startOfMonth, $endOfMonth])
+        //             ->sum('total_bill');
+        //         $totalprevmonthsales = DB::table('invoices')
+        //             ->whereBetween('sold_date', [$startOfPreviousMonth, $endOfPreviousMonth])
+        //             ->sum('total_bill');
+        //         $totalthisyearsales = DB::table('invoices')
+        //             ->whereBetween('sold_date', [$startOfYear, $endOfYear])
+        //             ->sum('total_bill');
+        //         $totaloverallsales = DB::table('invoices')
+        //             ->sum('total_bill');
+        //         $totalrem = DB::table('accounts')
+        //             ->where('prev_balance', '>', 0)
+        //             ->sum('prev_balance');
+        //         return view('admin', compact(
+        //             'todayRevenue',
+        //             'thisWeekRevenue',
+        //             'thisYearRevenue',
+        //             'overallRevenue',
+        //             'iphonedata',
+        //             'thisMonthRevenue',
+        //             'totalExpensesthismonth',
+        //             'previousMonthRevenue',
+        //             'totalrass',
+        //             'totalProfitthismonthAfterExpenses',
+        //             'totaltodaysales',
+        //             'totalthisweeksales',
+        //             'totalthismonthsales',
+        //             'totalprevmonthsales',
+        //             'totalthisyearsales',
+        //             'totaloverallsales',
+        //             'totalrem'
+        //         ));
+        //     } else {
+        //         return abort(401);
+        //     }
+        // });
+
+
+
+Route::get('/', function () {
+    abort_unless(Gate::allows('is_admin'), 401);
+
+    $now = Carbon::now();
+    $prev = $now->copy()->subMonthNoOverflow();
+    $month = [$now->copy()->startOfMonth(), $now->copy()->endOfMonth()];
+
+    $ranges = [
+        'today'     => [$now, $now],
+        'week'      => [$now->copy()->startOfWeek(), $now->copy()->endOfWeek()],
+        'month'     => $month,
+        'prevMonth' => [$prev->copy()->startOfMonth(), $prev->copy()->endOfMonth()],
+        'year'      => [$now->copy()->startOfYear(), $now->copy()->endOfYear()],
+        'overall'   => null,
+    ];
+
+    // Sales, profit and invoice count for every period
+    $stats = [];
+    foreach ($ranges as $key => $range) {
+        $row = DB::table('invoices')
+            ->when($range, fn ($q) => $q
+                ->whereDate('sold_date', '>=', $range[0]->toDateString())
+                ->whereDate('sold_date', '<=', $range[1]->toDateString()))
+            ->selectRaw('COALESCE(SUM(total_bill),0) sales, COALESCE(SUM(profit),0) profit, COUNT(*) bills')
+            ->first();
+
+        $stats[$key] = ['sales' => (float) $row->sales, 'profit' => (float) $row->profit, 'bills' => (int) $row->bills];
+    }
+
+    $expenses = (float) DB::table('expenses')->whereBetween('created_at', $month)->sum('ammount');
+    $netProfit = $stats['month']['profit'] - $expenses;
+    $avgBill = $stats['month']['bills'] ? $stats['month']['sales'] / $stats['month']['bills'] : 0;
+    $growth = $stats['prevMonth']['sales'] > 0
+        ? round(($stats['month']['sales'] - $stats['prevMonth']['sales']) / $stats['prevMonth']['sales'] * 100, 1)
+        : null;
+
+    // Last 7 days trend
+    $daily = DB::table('invoices')
+        ->whereDate('sold_date', '>=', $now->copy()->subDays(6)->toDateString())
+        ->whereDate('sold_date', '<=', $now->toDateString())
+        ->selectRaw('DATE(sold_date) d, SUM(total_bill) sales, SUM(profit) profit')
+        ->groupByRaw('DATE(sold_date)')
+        ->get()->keyBy('d');
+
+    $trend = ['labels' => [], 'sales' => [], 'profit' => []];
+    for ($i = 6; $i >= 0; $i--) {
+        $day = $now->copy()->subDays($i);
+        $row = $daily->get($day->toDateString());
+        $trend['labels'][] = $day->format('D d');
+        $trend['sales'][] = (float) ($row->sales ?? 0);
+        $trend['profit'][] = (float) ($row->profit ?? 0);
+    }
+
+    $iphonedata = DB::table('stocks')
+        ->select('model_name', DB::raw('COUNT(*) as total_iphone'),
+            DB::raw("SUM(CASE WHEN pta_status = 'Official Approved' THEN 1 ELSE 0 END) as total_approved"),
+            DB::raw("SUM(CASE WHEN pta_status = 'Not Approved' THEN 1 ELSE 0 END) as total_not_approved"),
+            DB::raw("SUM(CASE WHEN pta_status = 'Not Approved (4 months remaining)' THEN 1 ELSE 0 END) as total_four_rem"),
+            DB::raw("SUM(CASE WHEN pta_status = 'Not Approved (2 months remaining)' THEN 1 ELSE 0 END) as total_two_rem"))
+        ->where('status', 'Available')
+        ->where('type', 'apple')
+        ->groupBy('model_name')
+        ->orderByDesc('total_iphone')
+        ->get();
+
+    $available = DB::table('stocks')->where('status', 'Available')->count();
+    $totalrem = (float) DB::table('accounts')->where('prev_balance', '>', 0)->sum('prev_balance');
+    $debtors = DB::table('accounts')->where('prev_balance', '>', 0)->count();
+    $recent = DB::table('invoices')->select('id', 'sold_date', 'total_bill', 'profit')
+        ->orderByDesc('sold_date')->orderByDesc('id')->limit(6)->get();
+
+    return view('admin', compact('stats', 'expenses', 'netProfit', 'avgBill', 'growth',
+        'trend', 'iphonedata', 'available', 'totalrem', 'debtors', 'recent'));
+});
+
+
+Route::post('/dashboard/rass', function (Request $request) {
+    abort_unless(Gate::allows('is_admin'), 401);
+    $request->validate(['password' => 'required|string']);
+
+    $rassPassword = (string) config('app.rass_password');
+
+    if ($rassPassword === '' || ! hash_equals($rassPassword, $request->password)) {
+        return response()->json(['message' => 'Incorrect password'], 422);
+    }
+
+    return response()->json([
+        'total' => (float) DB::table('stocks')->where('status', 'Available')->sum('purchase'),
+    ]);
+})->middleware('throttle:5,1')->name('admin.rass');
+
+
+
 
 
         Route::post('/stock/markAsSold', [StocksController::class, 'markassold'])->name('stock.markAsSold');

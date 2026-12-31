@@ -352,7 +352,7 @@ public function index(Request $request, $type)
         $stock = Stocks::findOrFail($request->stock_id);
         $profit = $request->sale_price - $stock->purchase;
         $invoice = Invoices::create([
-            'invoice_id'  => 'AS' . rand(1000, 9999),
+            'invoice_id'  => 'AM' . rand(1000, 9999),
             'stock_id'    => $stock->id,
             'profit'      => $profit,
             'sold_date'   => $request->sold_out_date,

@@ -32,7 +32,7 @@
             }
 
             .custom-back-button:hover {
-                background-color: #2b2b2b;
+                background-color: #0754D8;
                 border: 0px;
             }
 
@@ -293,7 +293,7 @@
                         </td>
 
                         <td class="fw-bold"
-                            style="color: {{ $row['revenue'] > 0 ? '#000000' : ($row['revenue'] < 0 ? 'rgb(253, 27, 27)' : 'gray') }}">
+                            style="color: {{ $row['revenue'] > 0 ? '#06132D' : ($row['revenue'] < 0 ? 'rgb(253, 27, 27)' : 'gray') }}">
                             {{ 'Rs.' . number_format($row['revenue']) }}
                         </td>
 
@@ -334,7 +334,7 @@
                     <td colspan="2">Total</td>
                     <td style="color: rgb(1, 149, 1);font-size:18px" class="fw-bolder">
                         {{ 'Rs.' . number_format($report->sum('total_bill')) }}</td>
-                    <td style="color: #000000;font-size:18px" class="fw-bolder">
+                    <td style="color: #06132D;font-size:18px" class="fw-bolder">
                         {{ 'Rs.' . number_format($report->sum('revenue')) }}</td>
                     <td style="color: rgb(255, 162, 0);font-size:18px" class="fw-bolder">
                         {{ 'Rs.' . number_format($report->sum('expense')) }}</td>

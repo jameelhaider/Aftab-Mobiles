@@ -18,6 +18,8 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    'rass_password' => env('RASS_PASSWORD'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

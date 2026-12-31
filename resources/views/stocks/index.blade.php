@@ -413,7 +413,7 @@
     {{-- ============ STYLES ============ --}}
     <style>
         :root {
-            --ink: #0b0b0f;
+            --ink: #06132D;
             --ink-2: #4b4b55;
             --ink-3: #8a8a96;
             --hair: #e6e6ec;
@@ -964,7 +964,7 @@
             display: block;
             position: relative;
             overflow: hidden;
-            background: linear-gradient(135deg, #0b0b0f, #23232e);
+            background: linear-gradient(135deg, #06132D, #23232e);
             color: #fff;
             border-radius: 12px;
             padding: 10px 14px;

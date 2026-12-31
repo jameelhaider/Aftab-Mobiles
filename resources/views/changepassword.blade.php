@@ -37,7 +37,7 @@
             }
 
             .custom-back-button:hover {
-                background-color: #2b2b2b;
+                background-color: #0754D8;
                 border:0px;
             }
 
@@ -123,7 +123,7 @@
 
                             <style>
                                 .btn-success:hover {
-                                    background-color: #2b2b2b;
+                                    background-color: #0754D8;
                                     border:0px;
                                 }
                             </style>

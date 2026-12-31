@@ -2,7 +2,7 @@
 :root {
     --bs-blue: #007bff;
     --bs-indigo: #6610f2;
-    --bs-purple: #000000;
+    --bs-purple: #06132D;
     --bs-pink: #e83e8c;
     --bs-red: #ff3e1d;
     --bs-orange: #fd7e14;
@@ -15,7 +15,7 @@
     --bs-gray-dark: rgba(67, 89, 113, 0.8);
     --bs-gray-25: rgba(67, 89, 113, 0.025);
     --bs-gray-50: rgba(67, 89, 113, 0.05);
-    --bs-primary: #000000;
+    --bs-primary: #06132D;
     --bs-secondary: #8592a3;
     --bs-success: #71dd37;
     --bs-info: #03c3ec;
@@ -252,12 +252,12 @@ sup {
 }
 
 a {
-    color: #000000;
+    color: #06132D;
     text-decoration: none;
 }
 
 a:hover {
-    color: #2b2b2b;
+    color: #0754D8;
 }
 
 a:not([href]):not([class]),
@@ -2750,12 +2750,12 @@ fieldset:disabled .btn {
 
 .btn-link {
     font-weight: 400;
-    color: #000000;
+    color: #06132D;
     text-decoration: none;
 }
 
 .btn-link:hover {
-    color: #2b2b2b;
+    color: #0754D8;
 }
 
 .btn-link:disabled,
@@ -3295,7 +3295,7 @@ fieldset:disabled .btn {
 
 .nav-link:hover,
 .nav-link:focus {
-    color: #2b2b2b;
+    color: #0754D8;
 }
 
 .nav-link.disabled {
@@ -4378,7 +4378,7 @@ fieldset:disabled .btn {
     color: #fff;
     text-align: center;
     white-space: nowrap;
-    background-color: #000000;
+    background-color: #06132D;
     transition: width 0.6s ease;
 }
 
@@ -5800,12 +5800,12 @@ fieldset:disabled .btn {
 }
 
 .link-primary {
-    color: #000000;
+    color: #06132D;
 }
 
 .link-primary:hover,
 .link-primary:focus {
-    color: #2b2b2b;
+    color: #0754D8;
 }
 
 .link-secondary {
@@ -9818,7 +9818,7 @@ button.list-group-item-gray.active {
 }
 
 .border-primary {
-    border-color: #000000 !important;
+    border-color: #06132D !important;
 }
 
 .border-secondary {
