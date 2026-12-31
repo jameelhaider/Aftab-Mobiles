@@ -377,7 +377,7 @@
                 <!-- Navbar -->
 
                 @php
-                    $expiry = \Carbon\Carbon::parse('2027-02-04 23:59:59', 'Asia/Karachi');
+                    $expiry = \Carbon\Carbon::parse('2027-12-30 23:59:59', 'Asia/Karachi');
                     $showTimer = now()->lt($expiry);
                 @endphp
 
@@ -397,7 +397,7 @@
                             <div class="nav-item d-flex align-items-center">
                                 <h3
                                     class="fw-normal d-none d-lg-block text-dark mt-3 animated-underline animate-on-load">
-                                    Aftab Mobiles | INVENTORY MANAGEMENT SYSTEM
+                                    AFTAB MOBILES | INVENTORY MANAGEMENT SYSTEM
                                 </h3>
                             </div>
                         </div>
